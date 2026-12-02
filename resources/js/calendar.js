@@ -44,12 +44,14 @@ const initializeCalendar = () => {
     }
 
     const taskEvents = JSON.parse(taskData.textContent || '[]');
-    const storedSchedules = JSON.parse(scheduleData.textContent || '[]');
+    const schedulePayload = JSON.parse(scheduleData.textContent || '[]');
 
-    if (!Array.isArray(taskEvents) || !Array.isArray(storedSchedules)) {
-        console.error('Calendar data must be arrays.');
+    if (!Array.isArray(taskEvents)) {
+        console.error('Calendar task data must be an array.', {received: taskEvents});
         return;
     }
+
+    const storedSchedules = Array.isArray(schedulePayload) ? schedulePayload : [];
 
     const announce = (message) => {
         if (statusMessage) {
@@ -120,9 +122,12 @@ const initializeCalendar = () => {
         && typeof schedule.time === 'string'
         && (schedule.time === '' || /^\d{2}:\d{2}$/.test(schedule.time));
 
-    if (!storedSchedules.every(isValidSchedule)) {
-        console.error('Calendar schedule data has an invalid format.');
-        return;
+    const validSchedules = storedSchedules.filter(isValidSchedule);
+
+    if (!Array.isArray(schedulePayload) || validSchedules.length !== storedSchedules.length) {
+        console.error('Calendar schedule data has an invalid format; invalid entries were ignored.', {
+            received: schedulePayload,
+        });
     }
 
     const getAllEvents = () => [
@@ -479,7 +484,7 @@ const initializeCalendar = () => {
         renderCalendar();
     };
 
-    schedules = storedSchedules;
+    schedules = validSchedules;
     updateNotificationButton();
     renderCalendar();
     renderUpcomingDeadlines();

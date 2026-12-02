@@ -75,7 +75,7 @@ class CalendarEventController extends Controller
                 'id' => (string) $event->getKey(),
                 'title' => $event->title,
                 'date' => $event->date->toDateString(),
-                'time' => $event->time ?? '',
+                'time' => $event->time === null ? '' : Carbon::parse($event->time)->format('H:i'),
             ])
             ->values();
 
@@ -101,7 +101,7 @@ class CalendarEventController extends Controller
             'id' => (string) $event->getKey(),
             'title' => $event->title,
             'date' => $event->date->toDateString(),
-            'time' => $event->time ?? '',
+            'time' => $event->time === null ? '' : Carbon::parse($event->time)->format('H:i'),
         ];
 
         if (! $request->expectsJson()) {

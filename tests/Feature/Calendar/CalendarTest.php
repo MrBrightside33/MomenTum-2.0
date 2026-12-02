@@ -30,7 +30,7 @@ class CalendarTest extends TestCase
         CalendarEvent::factory()->for($user)->create([
             'title' => 'Quarterly planning',
             'date' => today()->addDays(2),
-            'time' => '10:30',
+            'time' => '10:30:00',
         ]);
 
         $this->actingAs($user)
@@ -41,6 +41,7 @@ class CalendarTest extends TestCase
             ->assertSee('1 more due tomorrow')
             ->assertSee('Finalize mobile app wireframes')
             ->assertSee('Quarterly planning')
+            ->assertSee('"time":"10:30"', false)
             ->assertSee('data-calendar-filter="deadline"', false)
             ->assertSee('data-calendar-schedule-form', false)
             ->assertSee('data-calendar-schedules', false);
