@@ -23,7 +23,7 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 ## Local Docker development
 
-Start the application with `docker compose up --build`. The Compose stack waits for MySQL to become healthy and applies pending Laravel migrations before starting PHP-FPM, so the application code and database schema stay in sync.
+Start the application with `docker compose up --build`. The Compose stack waits for PostgreSQL to become healthy and applies pending Laravel migrations before starting PHP-FPM, so the application code and database schema stay in sync.
 
 ## Learning Laravel
 

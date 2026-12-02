@@ -94,6 +94,12 @@ class CalendarTest extends TestCase
             'title' => 'Sprint review',
             'time' => '14:15',
         ]);
+
+        $this->actingAs($user)
+            ->get(route('calendar'))
+            ->assertOk()
+            ->assertSee('Sprint review')
+            ->assertSee('"time":"14:15"', false);
     }
 
     public function test_user_cannot_remove_another_users_schedule(): void

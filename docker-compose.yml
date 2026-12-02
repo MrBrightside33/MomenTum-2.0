@@ -12,7 +12,12 @@ services:
   app:
     build: .
     container_name: tmpg_app
-    command: php-fpm -d opcache.validate_timestamps=0 -d realpath_cache_size=4096K -d realpath_cache_ttl=600
+    command: php-fpm -d opcache.validate_timestamps=1 -d opcache.revalidate_freq=0 -d realpath_cache_size=4096K -d realpath_cache_ttl=600
+    environment:
+      DATABASE_URL: ""
+      DATABASE_URL_UNPOOLED: ""
+      DB_URL: ""
+      DB_URL_UNPOOLED: ""
     volumes:
       - .:/var/www
     depends_on:
@@ -27,6 +32,11 @@ services:
     working_dir: /var/www
     volumes:
       - .:/var/www
+    environment:
+      DATABASE_URL: ""
+      DATABASE_URL_UNPOOLED: ""
+      DB_URL: ""
+      DB_URL_UNPOOLED: ""
     command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
     depends_on:
       db:
@@ -41,6 +51,11 @@ services:
       - .:/var/www
     command: ["php", "artisan", "schedule:work"]
     profiles: ["scheduler"]
+    environment:
+      DATABASE_URL: ""
+      DATABASE_URL_UNPOOLED: ""
+      DB_URL: ""
+      DB_URL_UNPOOLED: ""
     depends_on:
       db:
         condition: service_healthy
